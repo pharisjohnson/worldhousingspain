@@ -133,8 +133,8 @@ get_header();
 
           <!-- Form 1: Vender propiedad -->
           <form id="form-sell" class="form-content bg-surface-container-low rounded-xl p-8 lg:p-10 shadow-elevation-1">
-            <h2 class="font-display text-2xl font-medium mb-2"><?php echo esc_html( whs_t( 'sell_title' ) ); ?></h2>
-            <p class="text-on-surface/60 text-sm mb-6"><?php echo esc_html( whs_t( 'sell_body' ) ); ?></p>
+            <h2 class="font-display text-2xl font-medium mb-2"><?php echo esc_html( whs_t( 'sell_tab_title' ) ); ?></h2>
+            <p class="text-on-surface/60 text-sm mb-6"><?php echo esc_html( whs_t( 'sell_tab_body' ) ); ?></p>
             <div class="grid sm:grid-cols-2 gap-6">
               <div>
                 <label for="sell-name" class="block text-xs font-medium text-on-surface/60 mb-1.5"><?php echo esc_html( whs_t( 'form_full_name' ) ); ?> <span class="text-primary">*</span></label>

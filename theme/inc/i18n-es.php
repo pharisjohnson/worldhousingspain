@@ -136,6 +136,8 @@ return array(
 	'sell_title'          => 'Vende tu',
 	'sell_title_ital'     => 'propiedad',
 	'sell_body'           => 'Posicionamos tu propiedad en el segmento premium y la conectamos con compradores internacionales cualificados. Nuestro objetivo: maximizar el valor de tu inversión con total discreción.',
+	'sell_tab_title'       => 'Vende tu propiedad',
+	'sell_tab_body'        => 'Obtén una valoración gratuita y déjanos ayudarte a vender tu propiedad al mejor precio.',
 	'sell_cta'            => 'Ver propiedades',
 	'sell_why_label'      => 'Por qué elegirnos',
 	'sell_why_title'      => 'Tu propiedad,',

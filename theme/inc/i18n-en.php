@@ -124,6 +124,8 @@ return array(
 	'sell_title'          => 'Sell Your',
 	'sell_title_ital'     => 'Property',
 	'sell_body'           => 'We position your property in the premium segment and connect it with qualified international buyers. Our goal: maximise the value of your investment with total discretion.',
+	'sell_tab_title'       => 'Sell Your Property',
+	'sell_tab_body'        => 'Get a free valuation and let us help you sell your property at the best price.',
 	'sell_cta'            => 'View Properties',
 	'sell_why_label'      => 'Why Choose Us',
 	'sell_why_title'      => 'Your Property,',
