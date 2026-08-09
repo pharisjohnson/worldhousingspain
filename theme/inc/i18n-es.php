@@ -237,4 +237,12 @@ return array(
 	'luxury_title'        => 'La Colección',
 	'luxury_title_ital'   => 'de Lujo',
 	'luxury_body'         => 'Una selección de las propiedades más extraordinarias de la Costa Blanca, para quienes buscan lo excepcional.',
+	/* Areas page */
+	'areas_label'      => 'Zonas',
+	'areas_title'      => 'Explora la',
+	'areas_title_ital' => 'Costa',
+	'areas_body'       => 'Nueve destinos únicos en la Costa Blanca. Cada zona tiene su carácter: elige la que mejor encaje con tu estilo de vida.',
+	'areas_view_label' => 'Propiedades en esta zona',
+	'areas_back'       => 'Volver a zonas',
+	'areas_empty'      => 'No hay propiedades disponibles en esta zona por el momento.',
 );

@@ -436,3 +436,20 @@ function whs_render_mobile_nav() {
 	</div>
 	<?php
 }
+
+add_filter( 'query_vars', function( $vars ) {
+	$vars[] = 'area';
+	return $vars;
+} );
+
+add_action( 'init', function() {
+	add_rewrite_rule( '^areas/([^/]+)/?$', 'index.php?pagename=areas&area=$1', 'top' );
+} );
+
+add_action( 'template_redirect', function() {
+	$area = get_query_var( 'area' );
+	if ( $area ) {
+		include get_stylesheet_directory() . '/whs-area.php';
+		exit;
+	}
+} );

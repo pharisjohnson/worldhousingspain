@@ -225,4 +225,12 @@ return array(
 	'luxury_title'        => 'The Luxury',
 	'luxury_title_ital'   => 'Collection',
 	'luxury_body'         => 'A selection of the most extraordinary properties on the Costa Blanca, for those who seek the exceptional.',
+	/* Areas page */
+	'areas_label'      => 'Areas',
+	'areas_title'      => 'Explore the',
+	'areas_title_ital' => 'Coast',
+	'areas_body'       => 'Nine unique destinations on the Costa Blanca. Each area has its own character — choose the one that best fits your lifestyle.',
+	'areas_view_label' => 'Properties in this area',
+	'areas_back'       => 'Back to areas',
+	'areas_empty'      => 'No properties available in this area at the moment.',
 );
