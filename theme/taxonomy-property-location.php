@@ -10,7 +10,7 @@ $term = get_queried_object();
 <main id="main-content" class="pt-20">
 	<section class="relative py-20 lg:py-28 bg-surface-container-low overflow-hidden">
 		<div class="max-w-7xl mx-auto px-6 lg:px-12 relative z-10">
-			<p class="text-sm font-medium tracking-[0.2em] uppercase text-on-surface/60 mb-4"><?php esc_html_e( 'Zona', 'whs-realhomes-child' ); ?></p>
+			<p class="text-sm font-medium tracking-[0.2em] uppercase text-on-surface/60 mb-4"><?php echo esc_html( whs_t( 'location_zone' ) ); ?></p>
 			<h1 class="font-display text-4xl md:text-5xl lg:text-6xl font-medium tracking-tight mb-6"><?php echo esc_html( $term->name ); ?></h1>
 			<?php if ( $term->description ) : ?>
 				<p class="text-on-surface/70 max-w-xl text-lg leading-relaxed"><?php echo esc_html( $term->description ); ?></p>
@@ -25,7 +25,7 @@ $term = get_queried_object();
 		<div class="max-w-7xl mx-auto px-6 lg:px-12">
 			<div class="flex flex-col md:flex-row md:items-end justify-between mb-12">
 				<div>
-					<p class="text-sm font-medium tracking-[0.2em] uppercase text-on-surface/60 mb-4"><?php esc_html_e( 'Propiedades en', 'whs-realhomes-child' ); ?></p>
+					<p class="text-sm font-medium tracking-[0.2em] uppercase text-on-surface/60 mb-4"><?php echo esc_html( whs_t( 'location_title' ) ); ?></p>
 					<h2 class="font-display text-3xl lg:text-4xl font-medium tracking-tight">
 						<?php echo esc_html( $term->name ); ?>
 					</h2>
@@ -59,8 +59,8 @@ $term = get_queried_object();
 								<p class="text-xs text-on-surface/60 mb-3">
 									<?php
 									$specs = array();
-									if ( $beds ) { $specs[] = $beds . ' ' . __( 'Hab', 'whs-realhomes-child' ); }
-									if ( $baths ) { $specs[] = $baths . ' ' . __( 'Baños', 'whs-realhomes-child' ); }
+									if ( $beds ) { $specs[] = $beds . ' ' . whs_t( 'bedrooms_short' ); }
+									if ( $baths ) { $specs[] = $baths . ' ' . whs_t( 'baths_short' ); }
 									if ( $size ) { $specs[] = $size . ' m²'; }
 									echo esc_html( implode( ' · ', $specs ) );
 									?>
@@ -81,10 +81,10 @@ $term = get_queried_object();
 				<?php endif; ?>
 			<?php else : ?>
 				<div class="text-center py-20">
-					<h2 class="font-display text-2xl font-medium mb-3"><?php esc_html_e( 'Aún no hay propiedades en esta zona', 'whs-realhomes-child' ); ?></h2>
-					<p class="text-on-surface/60 mb-8"><?php esc_html_e( 'Contacta con nosotros para conocer las próximas oportunidades.', 'whs-realhomes-child' ); ?></p>
+					<h2 class="font-display text-2xl font-medium mb-3"><?php echo esc_html( whs_t( 'location_empty' ) ); ?></h2>
+					<p class="text-on-surface/60 mb-8"><?php echo esc_html( whs_t( 'location_empty_body' ) ); ?></p>
 					<a href="<?php echo esc_url( get_post_type_archive_link( 'property' ) ); ?>" class="inline-block px-6 py-3 bg-primary text-on-primary font-medium rounded-lg hover:bg-primary/90 transition-colors">
-						<?php esc_html_e( 'Ver todas las propiedades', 'whs-realhomes-child' ); ?>
+						<?php echo esc_html( whs_t( 'view_all_properties' ) ); ?>
 					</a>
 				</div>
 			<?php endif; ?>

@@ -94,12 +94,12 @@ function whs_filter_url( $archive_url, $key, $value ) {
 	<!-- Hero -->
 	<section class="relative py-20 lg:py-28 bg-surface-container-low overflow-hidden">
 		<div class="max-w-7xl mx-auto px-6 lg:px-12 relative z-10">
-			<p class="text-sm font-medium tracking-[0.2em] uppercase text-on-surface/60 mb-4"><?php esc_html_e( 'Propiedades', 'whs-realhomes-child' ); ?></p>
+			<p class="text-sm font-medium tracking-[0.2em] uppercase text-on-surface/60 mb-4"><?php echo esc_html( whs_t( 'archive_title' ) ); ?></p>
 			<h1 class="font-display text-4xl md:text-5xl lg:text-6xl font-medium tracking-tight mb-6">
-				<?php esc_html_e( 'Encuentra tu', 'whs-realhomes-child' ); ?> <span class="italic"><?php esc_html_e( 'refugio', 'whs-realhomes-child' ); ?></span>
+				<?php echo esc_html( whs_t( 'archive_hero_title' ) ); ?> <span class="italic"><?php echo esc_html( whs_t( 'archive_refuge' ) ); ?></span>
 			</h1>
 			<p class="text-on-surface/70 max-w-xl text-lg leading-relaxed">
-				<?php esc_html_e( 'Explora nuestra colección curada de propiedades premium en la Costa Blanca. Cada inmueble es una selección personal de World Housing Spain.', 'whs-realhomes-child' ); ?>
+				<?php echo esc_html( whs_t( 'archive_hero_body' ) ); ?>
 			</p>
 		</div>
 		<div class="absolute top-0 right-0 w-1/2 h-full opacity-20">
@@ -113,7 +113,7 @@ function whs_filter_url( $archive_url, $key, $value ) {
 			<form class="flex flex-wrap items-center gap-4" method="get" action="<?php echo esc_url( $archive_url ); ?>">
 				<div class="relative">
 					<select name="loc" class="appearance-none bg-surface border border-outline-variant rounded-lg px-4 py-2.5 pr-10 text-sm font-medium focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary cursor-pointer">
-						<option value=""><?php esc_html_e( 'Todas las zonas', 'whs-realhomes-child' ); ?></option>
+						<option value=""><?php echo esc_html( whs_t( 'filter_all_locations' ) ); ?></option>
 						<?php if ( ! is_wp_error( $locations ) ) : foreach ( $locations as $loc ) : ?>
 							<option value="<?php echo esc_attr( $loc->slug ); ?>" <?php selected( $f_loc, $loc->slug ); ?>><?php echo esc_html( $loc->name ); ?></option>
 						<?php endforeach; endif; ?>
@@ -123,7 +123,7 @@ function whs_filter_url( $archive_url, $key, $value ) {
 
 				<div class="relative">
 					<select name="tipo" class="appearance-none bg-surface border border-outline-variant rounded-lg px-4 py-2.5 pr-10 text-sm font-medium focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary cursor-pointer">
-						<option value=""><?php esc_html_e( 'Todos los tipos', 'whs-realhomes-child' ); ?></option>
+						<option value=""><?php echo esc_html( whs_t( 'filter_all_types' ) ); ?></option>
 						<?php if ( ! is_wp_error( $types ) ) : foreach ( $types as $type ) : ?>
 							<option value="<?php echo esc_attr( $type->slug ); ?>" <?php selected( $f_type, $type->slug ); ?>><?php echo esc_html( $type->name ); ?></option>
 						<?php endforeach; endif; ?>
@@ -133,7 +133,7 @@ function whs_filter_url( $archive_url, $key, $value ) {
 
 				<div class="relative">
 					<select name="beds" class="appearance-none bg-surface border border-outline-variant rounded-lg px-4 py-2.5 pr-10 text-sm font-medium focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary cursor-pointer">
-						<option value=""><?php esc_html_e( 'Cualquier nº de habs.', 'whs-realhomes-child' ); ?></option>
+						<option value=""><?php echo esc_html( whs_t( 'filter_any_beds' ) ); ?></option>
 						<?php for ( $b = 1; $b <= 7; $b++ ) : ?>
 							<option value="<?php echo esc_attr( $b ); ?>" <?php selected( $f_beds, $b ); ?>><?php echo esc_html( $b ); ?>+</option>
 						<?php endfor; ?>
@@ -143,7 +143,7 @@ function whs_filter_url( $archive_url, $key, $value ) {
 
 				<div class="relative">
 					<select name="max" class="appearance-none bg-surface border border-outline-variant rounded-lg px-4 py-2.5 pr-10 text-sm font-medium focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary cursor-pointer">
-						<option value=""><?php esc_html_e( 'Precio máximo', 'whs-realhomes-child' ); ?></option>
+						<option value=""><?php echo esc_html( whs_t( 'filter_max_price' ) ); ?></option>
 						<option value="300000" <?php selected( $f_max, 300000 ); ?>>300.000 €</option>
 						<option value="500000" <?php selected( $f_max, 500000 ); ?>>500.000 €</option>
 						<option value="1000000" <?php selected( $f_max, 1000000 ); ?>>1.000.000 €</option>
@@ -155,21 +155,21 @@ function whs_filter_url( $archive_url, $key, $value ) {
 
 				<div class="relative">
 					<select name="sort" class="appearance-none bg-surface border border-outline-variant rounded-lg px-4 py-2.5 pr-10 text-sm font-medium focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary cursor-pointer">
-						<option value="date" <?php selected( $f_sort, 'date' ); ?>><?php esc_html_e( 'Más recientes', 'whs-realhomes-child' ); ?></option>
-						<option value="price-asc" <?php selected( $f_sort, 'price-asc' ); ?>><?php esc_html_e( 'Precio: menor a mayor', 'whs-realhomes-child' ); ?></option>
-						<option value="price-desc" <?php selected( $f_sort, 'price-desc' ); ?>><?php esc_html_e( 'Precio: mayor a menor', 'whs-realhomes-child' ); ?></option>
+						<option value="date" <?php selected( $f_sort, 'date' ); ?>><?php echo esc_html( whs_t( 'sort_latest' ) ); ?></option>
+						<option value="price-asc" <?php selected( $f_sort, 'price-asc' ); ?>><?php echo esc_html( whs_t( 'sort_price_asc' ) ); ?></option>
+						<option value="price-desc" <?php selected( $f_sort, 'price-desc' ); ?>><?php echo esc_html( whs_t( 'sort_price_desc' ) ); ?></option>
 					</select>
 					<span class="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 text-on-surface/50 text-[18px] pointer-events-none">expand_more</span>
 				</div>
 
 				<button type="submit" class="flex items-center gap-2 px-5 py-2.5 text-sm font-medium bg-primary text-on-primary rounded-lg hover:bg-primary/90 transition-colors">
 					<span class="material-symbols-outlined text-[18px]">search</span>
-					<?php esc_html_e( 'Filtrar', 'whs-realhomes-child' ); ?>
+					<?php echo esc_html( whs_t( 'filter_apply' ) ); ?>
 				</button>
 
 				<div class="ml-auto text-sm text-on-surface/60">
 					<span class="font-medium text-on-surface"><?php echo esc_html( $the_query->found_posts ); ?></span>
-					<?php esc_html_e( 'propiedades', 'whs-realhomes-child' ); ?>
+					<?php echo esc_html( whs_t( 'property_count_word' ) ); ?>
 				</div>
 			</form>
 		</div>
@@ -215,14 +215,14 @@ function whs_filter_url( $archive_url, $key, $value ) {
 									</div>
 									<h3 class="font-display <?php echo $featured ? 'text-2xl lg:text-3xl' : 'text-xl'; ?> font-medium mb-3 group-hover:text-primary transition-colors duration-300"><?php the_title(); ?></h3>
 									<p class="text-sm text-on-surface/60 mb-4 flex flex-wrap gap-x-4 gap-y-1">
-										<?php if ( $beds ) : ?><span class="flex items-center gap-1.5"><span class="material-symbols-outlined text-[14px]">bed</span> <?php echo esc_html( $beds ); ?> <?php esc_html_e( 'Hab', 'whs-realhomes-child' ); ?></span><?php endif; ?>
-										<?php if ( $baths ) : ?><span class="flex items-center gap-1.5"><span class="material-symbols-outlined text-[14px]">bathtub</span> <?php echo esc_html( $baths ); ?> <?php esc_html_e( 'Baños', 'whs-realhomes-child' ); ?></span><?php endif; ?>
+										<?php if ( $beds ) : ?><span class="flex items-center gap-1.5"><span class="material-symbols-outlined text-[14px]">bed</span> <?php echo esc_html( $beds ); ?> <?php echo esc_html( whs_t( 'bedrooms_short' ) ); ?></span><?php endif; ?>
+										<?php if ( $baths ) : ?><span class="flex items-center gap-1.5"><span class="material-symbols-outlined text-[14px]">bathtub</span> <?php echo esc_html( $baths ); ?> <?php echo esc_html( whs_t( 'baths_short' ) ); ?></span><?php endif; ?>
 										<?php if ( $size ) : ?><span class="flex items-center gap-1.5"><span class="material-symbols-outlined text-[14px]">square_foot</span> <?php echo esc_html( $size ); ?> m²</span><?php endif; ?>
 									</p>
 									<div class="flex items-end justify-between">
 										<p class="font-display <?php echo $featured ? 'text-3xl' : 'text-2xl'; ?> font-medium"><?php echo esc_html( $price ); ?></p>
 										<span class="text-sm text-primary font-medium flex items-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-											<?php esc_html_e( 'Ver detalles', 'whs-realhomes-child' ); ?>
+											<?php echo esc_html( whs_t( 'view_details' ) ); ?>
 											<span class="material-symbols-outlined text-[18px] group-hover:translate-x-1 transition-transform">arrow_forward</span>
 										</span>
 									</div>
@@ -237,7 +237,7 @@ function whs_filter_url( $archive_url, $key, $value ) {
 				</div>
 
 				<?php if ( $the_query->max_num_pages > 1 ) : ?>
-					<nav class="mt-16 flex justify-center" aria-label="<?php esc_attr_e( 'Pagination', 'whs-realhomes-child' ); ?>">
+					<nav class="mt-16 flex justify-center" aria-label="<?php echo esc_attr( whs_t( 'pagination' ) ); ?>">
 						<div class="flex items-center gap-2">
 							<?php
 							echo paginate_links( array(
@@ -257,10 +257,10 @@ function whs_filter_url( $archive_url, $key, $value ) {
 			<?php else : ?>
 				<div class="text-center py-20">
 					<span class="material-symbols-outlined text-[48px] text-on-surface/30 mb-4">search_off</span>
-					<h2 class="font-display text-2xl font-medium mb-3"><?php esc_html_e( 'No se encontraron propiedades', 'whs-realhomes-child' ); ?></h2>
-					<p class="text-on-surface/60 mb-8"><?php esc_html_e( 'Prueba a ajustar los filtros o contacta con nosotros.', 'whs-realhomes-child' ); ?></p>
+					<h2 class="font-display text-2xl font-medium mb-3"><?php echo esc_html( whs_t( 'archive_empty' ) ); ?></h2>
+					<p class="text-on-surface/60 mb-8"><?php echo esc_html( whs_t( 'archive_empty_body' ) ); ?></p>
 					<a href="<?php echo esc_url( $archive_url ); ?>" class="inline-block px-6 py-3 bg-primary text-on-primary font-medium rounded-lg hover:bg-primary/90 transition-colors">
-						<?php esc_html_e( 'Ver todas las propiedades', 'whs-realhomes-child' ); ?>
+						<?php echo esc_html( whs_t( 'view_all_properties' ) ); ?>
 					</a>
 				</div>
 			<?php endif; ?>

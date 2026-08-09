@@ -85,28 +85,28 @@ while ( have_posts() ) :
 						<div class="p-4 bg-surface-container-low rounded-xl border border-outline-variant/30 text-center">
 							<span class="material-symbols-outlined text-primary text-[24px] mb-2">king_bed</span>
 							<p class="font-display text-2xl font-medium"><?php echo esc_html( $beds ? $beds : '-' ); ?></p>
-							<p class="text-xs text-on-surface/50"><?php esc_html_e( 'Dormitorios', 'whs-realhomes-child' ); ?></p>
+							<p class="text-xs text-on-surface/50"><?php echo esc_html( whs_t( 'property_beds' ) ); ?></p>
 						</div>
 						<div class="p-4 bg-surface-container-low rounded-xl border border-outline-variant/30 text-center">
 							<span class="material-symbols-outlined text-primary text-[24px] mb-2">bathtub</span>
 							<p class="font-display text-2xl font-medium"><?php echo esc_html( $baths ? $baths : '-' ); ?></p>
-							<p class="text-xs text-on-surface/50"><?php esc_html_e( 'Baños', 'whs-realhomes-child' ); ?></p>
+							<p class="text-xs text-on-surface/50"><?php echo esc_html( whs_t( 'baths_short' ) ); ?></p>
 						</div>
 						<div class="p-4 bg-surface-container-low rounded-xl border border-outline-variant/30 text-center">
 							<span class="material-symbols-outlined text-primary text-[24px] mb-2">square_foot</span>
 							<p class="font-display text-2xl font-medium"><?php echo esc_html( $size ? $size . ' m²' : '-' ); ?></p>
-							<p class="text-xs text-on-surface/50"><?php esc_html_e( 'Superficie', 'whs-realhomes-child' ); ?></p>
+							<p class="text-xs text-on-surface/50"><?php echo esc_html( whs_t( 'property_surface' ) ); ?></p>
 						</div>
 						<div class="p-4 bg-surface-container-low rounded-xl border border-outline-variant/30 text-center">
 							<span class="material-symbols-outlined text-primary text-[24px] mb-2">euro</span>
 							<p class="font-display text-2xl font-medium"><?php echo esc_html( $price ? $price : '-' ); ?></p>
-							<p class="text-xs text-on-surface/50"><?php esc_html_e( 'Precio', 'whs-realhomes-child' ); ?></p>
+							<p class="text-xs text-on-surface/50"><?php echo esc_html( whs_t( 'property_price' ) ); ?></p>
 						</div>
 					</div>
 
 					<!-- Description -->
 					<div class="mb-10">
-						<h2 class="font-display text-2xl font-medium mb-6"><?php esc_html_e( 'Sobre esta propiedad', 'whs-realhomes-child' ); ?></h2>
+						<h2 class="font-display text-2xl font-medium mb-6"><?php echo esc_html( whs_t( 'property_about' ) ); ?></h2>
 						<div class="prose max-w-none text-on-surface/75 leading-relaxed">
 							<?php the_content(); ?>
 						</div>
@@ -114,7 +114,7 @@ while ( have_posts() ) :
 
 					<!-- Features -->
 					<div class="mb-10">
-						<h2 class="font-display text-2xl font-medium mb-6"><?php esc_html_e( 'Características', 'whs-realhomes-child' ); ?></h2>
+						<h2 class="font-display text-2xl font-medium mb-6"><?php echo esc_html( whs_t( 'property_features' ) ); ?></h2>
 						<?php
 						$features = get_the_terms( get_the_ID(), 'property-feature' );
 						if ( $features && ! is_wp_error( $features ) ) :
@@ -128,7 +128,7 @@ while ( have_posts() ) :
 								<?php endforeach; ?>
 							</div>
 						<?php else : ?>
-							<p class="text-on-surface/50 text-sm"><?php esc_html_e( 'Contacta con nosotros para conocer todas las características de esta propiedad.', 'whs-realhomes-child' ); ?></p>
+							<p class="text-on-surface/50 text-sm"><?php echo esc_html( whs_t( 'property_consultancy_body' ) ); ?></p>
 						<?php endif; ?>
 					</div>
 				</div>
@@ -146,27 +146,27 @@ while ( have_posts() ) :
 							<form class="space-y-4" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" method="post" novalidate>
 								<input type="hidden" name="action" value="whs_send_inquiry">
 								<?php wp_nonce_field( 'whs_inquiry_nonce', 'whs_inquiry' ); ?>
-								<h3 class="font-display text-lg font-medium"><?php esc_html_e( 'Solicita información', 'whs-realhomes-child' ); ?></h3>
-								<input type="text" name="whs_name" placeholder="<?php esc_attr_e( 'Nombre', 'whs-realhomes-child' ); ?>" required class="w-full px-4 py-3 bg-surface border border-outline-variant rounded-lg text-sm focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-colors">
-								<input type="email" name="whs_email" placeholder="<?php esc_attr_e( 'Email', 'whs-realhomes-child' ); ?>" required class="w-full px-4 py-3 bg-surface border border-outline-variant rounded-lg text-sm focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-colors">
-								<input type="tel" name="whs_phone" placeholder="<?php esc_attr_e( 'Teléfono', 'whs-realhomes-child' ); ?>" class="w-full px-4 py-3 bg-surface border border-outline-variant rounded-lg text-sm focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-colors">
-								<textarea name="whs_message" placeholder="<?php esc_attr_e( 'Mensaje (p. ej. me gustaría visitar la propiedad)', 'whs-realhomes-child' ); ?>" rows="3" required class="w-full px-4 py-3 bg-surface border border-outline-variant rounded-lg text-sm focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-colors resize-none"></textarea>
+								<h3 class="font-display text-lg font-medium"><?php echo esc_html( whs_t( 'property_request_info' ) ); ?></h3>
+								<input type="text" name="whs_name" placeholder="<?php echo esc_attr( whs_t( 'form_name' ) ); ?>" required class="w-full px-4 py-3 bg-surface border border-outline-variant rounded-lg text-sm focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-colors">
+								<input type="email" name="whs_email" placeholder="<?php echo esc_attr( whs_t( 'form_email' ) ); ?>" required class="w-full px-4 py-3 bg-surface border border-outline-variant rounded-lg text-sm focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-colors">
+								<input type="tel" name="whs_phone" placeholder="<?php echo esc_attr( whs_t( 'form_phone' ) ); ?>" class="w-full px-4 py-3 bg-surface border border-outline-variant rounded-lg text-sm focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-colors">
+								<textarea name="whs_message" placeholder="<?php echo esc_attr( whs_t( 'property_form_message' ) ); ?>" rows="3" required class="w-full px-4 py-3 bg-surface border border-outline-variant rounded-lg text-sm focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-colors resize-none"></textarea>
 								<button type="submit" class="w-full py-3.5 bg-primary text-on-primary font-medium tracking-wide uppercase hover:bg-primary/90 transition-colors rounded-lg text-sm">
-									<?php esc_html_e( 'Solicitar visita', 'whs-realhomes-child' ); ?>
+									<?php echo esc_html( whs_t( 'property_request_visit' ) ); ?>
 								</button>
 							</form>
 						</div>
 
 						<!-- Agent Card -->
 						<div class="bg-surface-container-low p-6 rounded-xl border border-outline-variant/30">
-							<p class="text-xs text-on-surface/50 uppercase tracking-wide mb-4"><?php esc_html_e( 'Tu agente', 'whs-realhomes-child' ); ?></p>
+							<p class="text-xs text-on-surface/50 uppercase tracking-wide mb-4"><?php echo esc_html( whs_t( 'property_your_agent' ) ); ?></p>
 							<div class="flex items-center gap-4 mb-4">
 								<div class="w-14 h-14 bg-primary-container rounded-full flex items-center justify-center">
-									<span class="font-display text-xl font-medium text-on-primary-container"><?php esc_html_e( 'WH', 'whs-realhomes-child' ); ?></span>
+									<span class="font-display text-xl font-medium text-on-primary-container"><?php echo esc_html( whs_t( 'property_wh' ) ); ?></span>
 								</div>
 								<div>
-									<p class="font-medium"><?php esc_html_e( 'World Housing Spain', 'whs-realhomes-child' ); ?></p>
-									<p class="text-sm text-on-surface/50"><?php esc_html_e( 'Consultoría inmobiliaria', 'whs-realhomes-child' ); ?></p>
+									<p class="font-medium"><?php echo esc_html( whs_t( 'property_brand' ) ); ?></p>
+									<p class="text-sm text-on-surface/50"><?php echo esc_html( whs_t( 'property_consultancy' ) ); ?></p>
 								</div>
 							</div>
 							<div class="space-y-3">
@@ -191,13 +191,13 @@ while ( have_posts() ) :
 				<div class="max-w-7xl mx-auto px-6 lg:px-12">
 					<div class="flex flex-col md:flex-row md:items-end justify-between mb-12">
 						<div>
-							<p class="text-sm font-medium tracking-[0.2em] uppercase text-on-surface/60 mb-4"><?php esc_html_e( 'Similares', 'whs-realhomes-child' ); ?></p>
+							<p class="text-sm font-medium tracking-[0.2em] uppercase text-on-surface/60 mb-4"><?php echo esc_html( whs_t( 'property_similar' ) ); ?></p>
 							<h2 class="font-display text-3xl lg:text-4xl font-medium tracking-tight">
-								<?php esc_html_e( 'Otras', 'whs-realhomes-child' ); ?> <span class="italic"><?php esc_html_e( 'propiedades', 'whs-realhomes-child' ); ?></span>
+								<?php echo esc_html( whs_t( 'property_features_other' ) ); ?> <span class="italic"><?php echo esc_html( whs_t( 'property_count_word' ) ); ?></span>
 							</h2>
 						</div>
 						<a href="<?php echo esc_url( get_post_type_archive_link( 'property' ) ); ?>" class="inline-flex items-center gap-3 text-sm font-medium tracking-wide uppercase hover:text-primary transition-colors group mt-6 md:mt-0">
-							<span><?php esc_html_e( 'Ver todas', 'whs-realhomes-child' ); ?></span>
+							<span><?php echo esc_html( whs_t( 'view_all' ) ); ?></span>
 							<span class="material-symbols-outlined text-[20px] group-hover:translate-x-1 transition-transform">arrow_forward</span>
 						</a>
 					</div>
@@ -229,8 +229,8 @@ while ( have_posts() ) :
 									<p class="text-xs text-on-surface/60 mb-3">
 										<?php
 										$specs = array();
-										if ( $r_beds ) { $specs[] = $r_beds . ' ' . __( 'Hab', 'whs-realhomes-child' ); }
-										if ( $r_baths ) { $specs[] = $r_baths . ' ' . __( 'Baños', 'whs-realhomes-child' ); }
+										if ( $r_beds ) { $specs[] = $r_beds . ' ' . whs_t( 'bedrooms_short' ); }
+										if ( $r_baths ) { $specs[] = $r_baths . ' ' . whs_t( 'baths_short' ); }
 										if ( $r_size ) { $specs[] = $r_size . ' m²'; }
 										echo esc_html( implode( ' · ', $specs ) );
 										?>
