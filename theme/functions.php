@@ -8,6 +8,8 @@ if ( ! defined( 'ABSPATH' ) ) { exit; }
 require get_stylesheet_directory() . '/inc/i18n.php';
 require get_stylesheet_directory() . '/inc/i18n-es.php';
 require get_stylesheet_directory() . '/inc/i18n-en.php';
+require get_stylesheet_directory() . '/inc/data.php';
+require get_stylesheet_directory() . '/inc/template-tags.php';
 
 define( 'WHS_CHILD_VERSION', '1.0.0' );
 

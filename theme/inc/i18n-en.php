@@ -81,4 +81,19 @@ return array(
 	'bedrooms_short'        => 'Bed',
 	'baths_short'           => 'Bath',
 	'read_more'             => 'Read More',
+	/* Team */
+	'team_mariluz_title'    => 'CEO & Managing Director',
+	'team_mariluz_bio'      => 'With more than 28 years of experience in the real estate sector, Mari Luz Sánchez has built her career on integrity, personalised service, and a deep understanding of the market.',
+	'team_ana_title'        => 'Commercial Director & Real Estate Advisor',
+	'team_ana_bio'          => 'Ana Isabel brings more than 24 years of experience in strategic business development, marketing, and brand positioning in multinational environments.',
+	/* Areas */
+	'area_moraira_tagline'    => 'The Hidden Gem',
+	'area_javea_tagline'      => 'The Mediterranean Soul',
+	'area_benissa_tagline'    => 'The Authentic Spirit',
+	'area_calpe_tagline'      => 'The Coastal Icon',
+	'area_altea_tagline'      => 'The Cultural Jewel',
+	'area_alicante_tagline'   => 'The Vibrant Capital',
+	'area_elche_tagline'      => 'The Historic Oasis',
+	'area_denia_tagline'      => 'The Northern Gateway',
+	'area_santa_pola_tagline' => 'The Beach Paradise',
 );

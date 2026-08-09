@@ -93,4 +93,19 @@ return array(
 	'bedrooms_short'        => 'Hab',
 	'baths_short'           => 'Baños',
 	'read_more'             => 'Leer más',
+	/* Team */
+	'team_mariluz_title'    => 'CEO & Directora General',
+	'team_mariluz_bio'      => 'Con más de 28 años de experiencia en el sector inmobiliario, Mari Luz Sánchez ha construido su carrera sobre la integridad, el servicio personalizado y un profundo conocimiento del mercado.',
+	'team_ana_title'        => 'Directora Comercial & Asesora Inmobiliaria',
+	'team_ana_bio'          => 'Ana Isabel aporta más de 24 años de experiencia en desarrollo estratégico de negocio, marketing y posicionamiento de marca en entornos multinacionales.',
+	/* Areas */
+	'area_moraira_tagline'    => 'La joya escondida',
+	'area_javea_tagline'      => 'El alma mediterránea',
+	'area_benissa_tagline'    => 'El espíritu auténtico',
+	'area_calpe_tagline'      => 'El icono costero',
+	'area_altea_tagline'      => 'La joya cultural',
+	'area_alicante_tagline'   => 'La capital vibrante',
+	'area_elche_tagline'      => 'El oasis histórico',
+	'area_denia_tagline'      => 'La puerta del norte',
+	'area_santa_pola_tagline' => 'El paraíso playero',
 );
