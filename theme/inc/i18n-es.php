@@ -228,4 +228,13 @@ return array(
 	'about_team_label'            => 'Nuestro equipo',
 	'about_team_title'            => 'Liderazgo',
 	'about_team_title_ital'       => 'y confianza',
+	/* Projects + Luxury pages */
+	'projects_label'      => 'Obra nueva',
+	'projects_title'      => 'Nuevos',
+	'projects_title_ital' => 'desarrollos',
+	'projects_body'       => 'Promociones exclusivas y obra nueva en la Costa Blanca: apartamentos, áticos y villas de alta calidad constructiva, muchos con vistas al mar.',
+	'luxury_label'        => 'Colección de lujo',
+	'luxury_title'        => 'La Colección',
+	'luxury_title_ital'   => 'de Lujo',
+	'luxury_body'         => 'Una selección de las propiedades más extraordinarias de la Costa Blanca, para quienes buscan lo excepcional.',
 );

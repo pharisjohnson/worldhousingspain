@@ -216,4 +216,13 @@ return array(
 	'about_team_label'            => 'Our Leadership',
 	'about_team_title'            => 'The',
 	'about_team_title_ital'       => 'Team',
+	/* Projects + Luxury pages */
+	'projects_label'      => 'New Builds',
+	'projects_title'      => 'New',
+	'projects_title_ital' => 'Developments',
+	'projects_body'       => 'Exclusive developments and new construction on the Costa Blanca: apartments, penthouses and villas of high build quality, many with sea views.',
+	'luxury_label'        => 'Luxury Collection',
+	'luxury_title'        => 'The Luxury',
+	'luxury_title_ital'   => 'Collection',
+	'luxury_body'         => 'A selection of the most extraordinary properties on the Costa Blanca, for those who seek the exceptional.',
 );
