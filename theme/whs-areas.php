@@ -21,7 +21,7 @@ $areas = whs_areas();
 	<div class="max-w-7xl mx-auto px-6 lg:px-12">
 		<div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
 			<?php foreach ( $areas as $area ) : ?>
-				<a href="<?php echo esc_url( home_url( '/areas/' . $area['slug'] . '/' ) ); ?>" class="group bg-surface-container-low rounded-xl overflow-hidden shadow-elevation-1 hover:shadow-elevation-2 transition-all duration-300 block">
+				<a href="<?php echo esc_url( whs_area_guide_url() . $area['slug'] . '/' ); ?>" class="group bg-surface-container-low rounded-xl overflow-hidden shadow-elevation-1 hover:shadow-elevation-2 transition-all duration-300 block">
 					<div class="aspect-[16/10] overflow-hidden">
 						<img src="<?php echo esc_url( 'https://images.pexels.com/photos/221540/pexels-photo-221540.jpeg?auto=compress&cs=tinysrgb&w=800' ); ?>" alt="<?php echo esc_attr( $area['name'] ); ?>" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
 					</div>

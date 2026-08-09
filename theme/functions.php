@@ -439,17 +439,45 @@ function whs_render_mobile_nav() {
 
 add_filter( 'query_vars', function( $vars ) {
 	$vars[] = 'area';
+	$vars[] = 'whs_area_page';
 	return $vars;
 } );
 
 add_action( 'init', function() {
-	add_rewrite_rule( '^areas/([^/]+)/?$', 'index.php?pagename=areas&area=$1', 'top' );
+	add_rewrite_rule( '^(areas|zonas|regionen|omrader|rayony)/([^/]+)/?$', 'index.php?whs_area_page=1', 'top' );
+	add_rewrite_rule( '^(en|de|nn|ru)/(areas|zonas|regionen|omrader|rayony)/([^/]+)/?$', 'index.php?whs_area_page=1', 'top' );
 } );
 
-add_action( 'template_redirect', function() {
-	$area = get_query_var( 'area' );
-	if ( $area ) {
-		include get_stylesheet_directory() . '/whs-area.php';
-		exit;
+/**
+ * Current-language base URL for the areas guide page.
+ * es -> /zonas/, en -> /en/areas/, de -> /de/regionen/, nn -> /nn/omrader/, ru -> /ru/rayony/.
+ */
+function whs_area_guide_url() {
+	$slugs = array(
+		'es' => 'zonas',
+		'en' => 'areas',
+		'de' => 'regionen',
+		'nn' => 'omrader',
+		'ru' => 'rayony',
+	);
+	$lang  = function_exists( 'pll_current_language' ) ? pll_current_language() : '';
+	if ( ! $lang ) {
+		$lang = function_exists( 'pll_default_language' ) ? pll_default_language() : 'es';
 	}
+	$slug = isset( $slugs[ $lang ] ) ? $slugs[ $lang ] : 'areas';
+	return home_url( ( 'es' === $lang ? '' : '/' . $lang ) . '/' . $slug . '/' );
+}
+
+add_action( 'template_redirect', function() {
+	if ( '1' === get_query_var( 'whs_area_page' ) ) {
+		$path  = (string) parse_url( isset( $_SERVER['REQUEST_URI'] ) ? $_SERVER['REQUEST_URI'] : '', PHP_URL_PATH );
+		$parts = preg_split( '#/+#', trim( $path, '/' ), -1, PREG_SPLIT_NO_EMPTY );
+		$_GET['area'] = sanitize_title( (string) end( $parts ) );
+	} elseif ( get_query_var( 'area' ) && ! get_query_var( 'pagename' ) ) {
+		$_GET['area'] = get_query_var( 'area' );
+	} else {
+		return;
+	}
+	include get_stylesheet_directory() . '/whs-area.php';
+	exit;
 } );

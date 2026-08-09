@@ -13,8 +13,22 @@ foreach ( whs_areas() as $candidate ) {
 		break;
 	}
 }
+$guide_slugs = array(
+	'es' => 'zonas',
+	'en' => 'areas',
+	'de' => 'regionen',
+	'nn' => 'omrader',
+	'ru' => 'rayony',
+);
+$lang = function_exists( 'pll_current_language' ) ? pll_current_language() : '';
+if ( ! $lang ) {
+	$lang = function_exists( 'pll_default_language' ) ? pll_default_language() : 'es';
+}
+$guide_slug = isset( $guide_slugs[ $lang ] ) ? $guide_slugs[ $lang ] : 'areas';
+$guide_url  = home_url( $lang === 'es' ? '/' . $guide_slug . '/' : '/' . $lang . '/' . $guide_slug . '/' );
+
 if ( ! $area ) {
-	wp_safe_redirect( home_url( '/areas/' ) );
+	wp_safe_redirect( $guide_url );
 	exit;
 }
 
@@ -37,7 +51,7 @@ $archive_url = get_post_type_archive_link( 'property' );
 		<p class="text-sm font-medium tracking-[0.2em] uppercase text-on-surface/60 mb-4"><?php echo esc_html( whs_t( 'areas_label' ) ); ?></p>
 		<h1 class="font-display text-5xl lg:text-6xl font-medium tracking-tight mb-6"><?php echo esc_html( $area['name'] ); ?></h1>
 		<p class="text-lg text-on-surface/80 max-w-2xl leading-relaxed mb-8"><?php echo esc_html( whs_t( $area['tagline_key'] ) ); ?></p>
-		<a href="<?php echo esc_url( home_url( '/areas/' ) ); ?>" class="inline-flex items-center gap-2 text-sm font-medium tracking-wide uppercase text-primary hover:text-primary/80 transition-colors">
+		<a href="<?php echo esc_url( $guide_url ); ?>" class="inline-flex items-center gap-2 text-sm font-medium tracking-wide uppercase text-primary hover:text-primary/80 transition-colors">
 			<span class="material-symbols-outlined text-[18px]">arrow_back</span><?php echo esc_html( whs_t( 'areas_back' ) ); ?>
 		</a>
 	</div>
