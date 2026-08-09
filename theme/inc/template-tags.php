@@ -171,3 +171,76 @@ function whs_render_testimonials() {
 	</section>
 	<?php
 }
+
+function whs_render_contact_block() {
+	$address = whs_get_address();
+	$phones  = array( whs_get_phone_primary(), whs_get_phone_secondary() );
+	$email   = whs_get_email();
+	?>
+	<section class="py-24 lg:py-32 bg-surface-container-low">
+		<div class="max-w-7xl mx-auto px-6 lg:px-12">
+			<?php whs_section_header( 'contact_label', 'contact_title', 'contact_title_ital' ); ?>
+			<div class="grid lg:grid-cols-2 gap-16 lg:gap-24">
+				<div>
+					<p class="text-lg text-on-surface/80 leading-relaxed mb-10"><?php echo esc_html( whs_t( 'contact_body' ) ); ?></p>
+					<div class="space-y-6 mb-10">
+						<div class="flex items-start gap-4">
+							<span class="material-symbols-outlined text-[24px] text-primary">location_on</span>
+							<div><p class="font-medium mb-1"><?php echo esc_html( whs_t( 'contact_visit' ) ); ?></p><p class="text-on-surface/70"><?php echo esc_html( $address ); ?></p></div>
+						</div>
+						<div class="flex items-start gap-4">
+							<span class="material-symbols-outlined text-[24px] text-primary">call</span>
+							<div><p class="font-medium mb-1"><?php echo esc_html( whs_t( 'contact_call' ) ); ?></p>
+							<?php foreach ( $phones as $phone ) : ?>
+								<p class="text-on-surface/70"><a href="tel:<?php echo esc_attr( preg_replace( '/[^0-9+]/', '', $phone ) ); ?>" class="hover:text-primary transition-colors"><?php echo esc_html( $phone ); ?></a></p>
+							<?php endforeach; ?>
+							</div>
+						</div>
+						<div class="flex items-start gap-4">
+							<span class="material-symbols-outlined text-[24px] text-primary">mail</span>
+							<div><p class="font-medium mb-1"><?php echo esc_html( whs_t( 'contact_email' ) ); ?></p><p class="text-on-surface/70"><a href="mailto:<?php echo esc_attr( $email ); ?>" class="hover:text-primary transition-colors"><?php echo esc_html( $email ); ?></a></p></div>
+						</div>
+					</div>
+				</div>
+				<div class="bg-surface rounded-xl p-8 lg:p-10 shadow-elevation-1">
+					<?php whs_render_inquiry_form(); ?>
+				</div>
+			</div>
+		</div>
+	</section>
+	<?php
+}
+
+function whs_render_inquiry_form() {
+	$action = admin_url( 'admin-post.php' );
+	$nonce  = wp_create_nonce( 'whs_inquiry_nonce' );
+	?>
+	<?php if ( isset( $_GET['whs_sent'] ) ) : ?>
+		<p class="text-sm text-primary font-medium mb-6"><?php echo esc_html( whs_t( 'form_sent' ) ); ?></p>
+	<?php endif; ?>
+	<form method="post" action="<?php echo esc_url( $action ); ?>" class="space-y-6">
+		<input type="hidden" name="action" value="whs_send_inquiry">
+		<input type="hidden" name="whs_inquiry" value="<?php echo esc_attr( $nonce ); ?>">
+		<div>
+			<label for="whs_name" class="block text-sm font-medium mb-2"><?php echo esc_html( whs_t( 'form_name' ) ); ?></label>
+			<input id="whs_name" name="whs_name" type="text" required class="w-full px-4 py-3 bg-surface border border-outline-variant rounded-lg focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-colors">
+		</div>
+		<div>
+			<label for="whs_email" class="block text-sm font-medium mb-2"><?php echo esc_html( whs_t( 'form_email' ) ); ?></label>
+			<input id="whs_email" name="whs_email" type="email" required class="w-full px-4 py-3 bg-surface border border-outline-variant rounded-lg focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-colors">
+		</div>
+		<div>
+			<label for="whs_phone" class="block text-sm font-medium mb-2"><?php echo esc_html( whs_t( 'form_phone' ) ); ?></label>
+			<input id="whs_phone" name="whs_phone" type="tel" class="w-full px-4 py-3 bg-surface border border-outline-variant rounded-lg focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-colors">
+		</div>
+		<div>
+			<label for="whs_message" class="block text-sm font-medium mb-2"><?php echo esc_html( whs_t( 'form_message' ) ); ?></label>
+			<textarea id="whs_message" name="whs_message" rows="4" required class="w-full px-4 py-3 bg-surface border border-outline-variant rounded-lg focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-colors"></textarea>
+		</div>
+		<button type="submit" class="inline-flex items-center gap-3 px-8 py-4 bg-primary text-white text-sm font-medium tracking-wide uppercase rounded-xl hover:bg-[#235a3a] transition-all shadow-lg shadow-black/10 hover:-translate-y-0.5">
+			<span><?php echo esc_html( whs_t( 'form_send' ) ); ?></span>
+			<span class="material-symbols-outlined text-[20px]">send</span>
+		</button>
+	</form>
+	<?php
+}
