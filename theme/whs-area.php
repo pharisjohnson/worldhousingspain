@@ -3,8 +3,6 @@
  * Template Name: WHS Area
  * Single area page — slug passed as ?area=moraira (Polylang-translatable slug).
  */
-get_header();
-
 $slug = isset( $_GET['area'] ) ? sanitize_title( wp_unslash( $_GET['area'] ) ) : '';
 $area = null;
 foreach ( whs_areas() as $candidate ) {
@@ -32,14 +30,26 @@ if ( ! $area ) {
 	exit;
 }
 
+get_header();
+
+switch ( $lang ) {
+	case 'en':
+		$term_slugs = array( $slug . '-en' );
+		break;
+	case 'es':
+		$term_slugs = array( $slug );
+		break;
+	default:
+		$term_slugs = array( $slug, $slug . '-en' );
+}
 $area_posts = new WP_Query( array(
 	'post_type'      => 'property',
 	'posts_per_page' => 12,
 	'post_status'    => 'publish',
 	'tax_query'      => array( array(
-		'taxonomy' => 'property-location',
+		'taxonomy' => 'property-city',
 		'field'    => 'slug',
-		'terms'    => array( $slug, $area['name'] ),
+		'terms'    => $term_slugs,
 		'operator' => 'IN',
 	) ),
 ) );
