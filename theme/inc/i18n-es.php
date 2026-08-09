@@ -6,6 +6,8 @@ return array(
 	'skip_link'             => 'Saltar al contenido principal',
 	'open_menu'             => 'Abrir menú',
 	'close_menu'            => 'Cerrar menú',
+	'nav_main'              => 'Navegación principal',
+	'nav_mobile'            => 'Navegación móvil',
 	'whatsapp'              => 'WhatsApp',
 	/* Footer */
 	'footer_tagline'        => 'Inmobiliaria de lujo en la Costa Blanca. Seleccionamos propiedades excepcionales desde 2005.',

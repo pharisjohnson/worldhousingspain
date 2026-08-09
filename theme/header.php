@@ -14,7 +14,7 @@
 
 <!-- Skip to Content -->
 <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[60] focus:bg-primary focus:text-on-primary focus:px-4 focus:py-2 focus:rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2">
-	<?php esc_html_e( 'Skip to main content', 'whs-realhomes-child' ); ?>
+	<?php echo esc_html( whs_t( 'skip_link' ) ); ?>
 </a>
 
 <!-- Header -->
@@ -28,8 +28,13 @@
 
 			<?php whs_render_primary_nav(); ?>
 
+			<!-- Language Switcher -->
+			<div class="hidden md:flex items-center gap-6">
+				<?php whs_language_switcher(); ?>
+			</div>
+
 			<!-- Mobile Menu Button -->
-			<button id="open-mobile-nav" class="md:hidden p-2 text-on-surface" aria-label="<?php esc_attr_e( 'Open menu', 'whs-realhomes-child' ); ?>" aria-expanded="false" aria-controls="mobile-nav">
+			<button id="open-mobile-nav" class="md:hidden p-2 text-on-surface" aria-label="<?php echo esc_attr( whs_t( 'open_menu' ) ); ?>" aria-expanded="false" aria-controls="mobile-nav">
 				<span class="material-symbols-outlined text-[28px]">menu</span>
 			</button>
 		</div>

@@ -5,6 +5,8 @@ return array(
 	'skip_link'             => 'Skip to main content',
 	'open_menu'             => 'Open menu',
 	'close_menu'            => 'Close menu',
+	'nav_main'              => 'Main navigation',
+	'nav_mobile'            => 'Mobile navigation',
 	'whatsapp'              => 'WhatsApp',
 	'footer_tagline'        => 'Luxury real estate on the Costa Blanca. Curating exceptional properties since 2005.',
 	'footer_properties'     => 'Properties',

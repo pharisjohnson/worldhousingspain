@@ -299,7 +299,7 @@ function whs_get_menu_id_for_location( $base ) {
 function whs_render_primary_nav() {
 	$menu_id = whs_get_menu_id_for_location( 'main-menu' );
 	if ( ! $menu_id ) {
-		echo '<nav class="hidden md:flex items-center gap-8" aria-label="' . esc_attr__( 'Main navigation', 'whs-realhomes-child' ) . '">';
+		echo '<nav class="hidden md:flex items-center gap-8" aria-label="' . esc_attr( whs_t( 'nav_main' ) ) . '">';
 		wp_page_menu( array( 'menu_class' => 'flex items-center gap-8', 'container' => false ) );
 		echo '</nav>';
 		return;
@@ -321,7 +321,7 @@ function whs_render_primary_nav() {
 		}
 	}
 
-	echo '<nav class="hidden md:flex items-center gap-8" aria-label="' . esc_attr__( 'Main navigation', 'whs-realhomes-child' ) . '">';
+	echo '<nav class="hidden md:flex items-center gap-8" aria-label="' . esc_attr( whs_t( 'nav_main' ) ) . '">';
 	foreach ( $top_level as $entry ) {
 		$item    = $entry['item'];
 		$classes = 'text-sm font-medium tracking-wide uppercase text-on-surface hover:text-primary transition-colors';
@@ -364,16 +364,16 @@ function whs_render_mobile_nav() {
 	$items = $menu_id ? wp_get_nav_menu_items( $menu_id ) : array();
 	$logo  = whs_get_logo_url();
 	?>
-	<div id="mobile-nav" class="fixed inset-0 z-40 bg-surface/98 backdrop-blur-xl hidden flex-col" role="dialog" aria-modal="true" aria-label="<?php esc_attr_e( 'Mobile navigation', 'whs-realhomes-child' ); ?>">
+	<div id="mobile-nav" class="fixed inset-0 z-40 bg-surface/98 backdrop-blur-xl hidden flex-col" role="dialog" aria-modal="true" aria-label="<?php echo esc_attr( whs_t( 'nav_mobile' ) ); ?>">
 		<div class="flex items-center justify-between px-6 h-20 border-b border-outline-variant/30">
 			<a href="<?php echo esc_url( home_url( '/' ) ); ?>" class="flex-shrink-0">
 				<img src="<?php echo esc_url( $logo ); ?>" alt="<?php bloginfo( 'name' ); ?>" class="h-10 w-auto brightness-0">
 			</a>
-			<button id="close-mobile-nav" class="p-2 text-on-surface hover:text-primary transition-colors" aria-label="<?php esc_attr_e( 'Close menu', 'whs-realhomes-child' ); ?>">
+			<button id="close-mobile-nav" class="p-2 text-on-surface hover:text-primary transition-colors" aria-label="<?php echo esc_attr( whs_t( 'close_menu' ) ); ?>">
 				<span class="material-symbols-outlined text-[28px]">close</span>
 			</button>
 		</div>
-		<nav class="flex-1 overflow-y-auto px-6 py-8" aria-label="<?php esc_attr_e( 'Mobile navigation', 'whs-realhomes-child' ); ?>">
+		<nav class="flex-1 overflow-y-auto px-6 py-8" aria-label="<?php echo esc_attr( whs_t( 'nav_mobile' ) ); ?>">
 			<ul class="space-y-2">
 				<?php
 				if ( $items ) {
