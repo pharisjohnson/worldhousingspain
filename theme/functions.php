@@ -12,11 +12,6 @@ require get_stylesheet_directory() . '/inc/i18n-en.php';
 define( 'WHS_CHILD_VERSION', '1.0.0' );
 
 /**
- * Load theme textdomain for translation.
- */
-load_child_theme_textdomain( 'whs-realhomes-child', get_stylesheet_directory() . '/languages' );
-
-/**
  * Enqueue parent + child assets.
  */
 function whs_child_enqueue_assets() {
@@ -230,17 +225,6 @@ function whs_child_customize_register( $wp_customize ) {
 	}
 }
 add_action( 'customize_register', 'whs_child_customize_register' );
-
-/**
- * Clear WP Fastest Cache when theme is switched or saved.
- */
-function whs_child_clear_wpfc_on_switch() {
-    if ( function_exists( 'wpfc_clear_cache' ) ) {
-        wpfc_clear_cache();
-    }
-}
-add_action( 'after_switch_theme', 'whs_child_clear_wpfc_on_switch' );
-add_action( 'wp_save_nav_menu', 'whs_child_clear_wpfc_on_switch' );
 
 /**
  * Inquiry form handler (admin-post) — emails the site.
