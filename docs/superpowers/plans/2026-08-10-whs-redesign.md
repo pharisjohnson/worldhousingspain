@@ -1692,19 +1692,21 @@ Example request (ES → then translations):
 # create ES page
 curl -s -A "$UA" -b whs-cookies.txt -X POST "https://worldhousingspain.eu/wp-json/wp/v2/pages" \
   -H "Content-Type: application/json" \
-  -d '{"title":"Sobre Nosotros","slug":"nosotros","status":"publish","lang":"es","meta":{"_wp_page_template":"whs-about.php"}}'
+  -d '{"title":"Sobre Nosotros","slug":"nosotros","status":"publish","lang":"es","template":"whs-about.php"}'
 # create EN translation linked to ES page
 curl -s -A "$UA" -b whs-cookies.txt -X POST "https://worldhousingspain.eu/wp-json/wp/v2/pages" \
   -H "Content-Type: application/json" \
-  -d '{"title":"About Us","slug":"about","status":"publish","lang":"en","translations":{"es":ES_PAGE_ID},"meta":{"_wp_page_template":"whs-about.php"}}'
+  -d '{"title":"About Us","slug":"about","status":"publish","lang":"en","translations":{"es":ES_PAGE_ID},"template":"whs-about.php"}'
 ```
 
-Repeat for each language and template. The existing live pages (`/vender/`, `/coleccion-de-lujo/`, `/nuevos-desarrollos/`, `/nosotros/`, `/aviso-legal/` etc.) are reused when they exist — update their `_wp_page_template` meta instead of creating duplicates:
+**Note:** WP REST exposes page templates via the top-level `template` field on pages (not `_wp_page_template` meta). Use `"template":"whs-about.php"`.
+
+Repeat for each language and template. The existing live pages (`/vender/`, `/coleccion-de-lujo/`, `/nuevos-desarrollos/`, `/nosotros/`, `/aviso-legal/` etc.) are reused when they exist — update their `template` field instead of creating duplicates:
 
 ```bash
 curl -s -A "$UA" -b whs-cookies.txt -X POST "https://worldhousingspain.eu/wp-json/wp/v2/pages/EXISTING_ID" \
   -H "Content-Type: application/json" \
-  -d '{"meta":{"_wp_page_template":"whs-sell.php"}}'
+  -d '{"template":"whs-sell.php"}'
 ```
 
 - [ ] **Step 4: Verify each URL renders in all 5 languages**
