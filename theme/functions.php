@@ -154,7 +154,7 @@ function whs_get_property_type( $post_id = 0 ) {
 
 function whs_get_property_location( $post_id = 0 ) {
 	$post_id = $post_id ? $post_id : get_the_ID();
-	$terms   = get_the_terms( $post_id, 'property-location' );
+	$terms   = get_the_terms( $post_id, 'property-city' );
 	if ( $terms && ! is_wp_error( $terms ) ) {
 		return $terms[0]->name;
 	}

@@ -16,7 +16,7 @@ $f_sort = isset( $_GET['sort'] ) ? sanitize_text_field( wp_unslash( $_GET['sort'
 $tax_query = array( 'relation' => 'AND' );
 if ( $f_loc ) {
 	$tax_query[] = array(
-		'taxonomy' => 'property-location',
+		'taxonomy' => 'property-city',
 		'field'    => 'slug',
 		'terms'    => $f_loc,
 	);
@@ -74,7 +74,7 @@ if ( ! empty( $meta_query ) ) { $args['meta_query'] = $meta_query; }
 $the_query = new WP_Query( $args );
 
 // Location + type options for filters.
-$locations = get_terms( array( 'taxonomy' => 'property-location', 'hide_empty' => true ) );
+$locations = get_terms( array( 'taxonomy' => 'property-city', 'hide_empty' => true ) );
 $types     = get_terms( array( 'taxonomy' => 'property-type', 'hide_empty' => true ) );
 
 function whs_filter_url( $archive_url, $key, $value ) {
