@@ -9,7 +9,7 @@ function whs_team() {
 			'name'      => 'Mari Luz Sánchez',
 			'title_key' => 'team_mariluz_title',
 			'bio_key'   => 'team_mariluz_bio',
-			'photo'     => get_template_directory_uri() . '/images/mariluz-sanchez.jpg',
+			'photo'     => get_stylesheet_directory_uri() . '/images/mariluz-sanchez.jpg',
 			'phones'    => array( 'office' => '+34 966 14 64 70', 'mobile' => '+34 645 44 26 32' ),
 		),
 		array(
@@ -17,7 +17,7 @@ function whs_team() {
 			'name'      => 'Ana Isabel Obando',
 			'title_key' => 'team_ana_title',
 			'bio_key'   => 'team_ana_bio',
-			'photo'     => get_template_directory_uri() . '/images/ana-isa.jpg',
+			'photo'     => get_stylesheet_directory_uri() . '/images/ana-isa.jpg',
 			'phones'    => array( 'office' => '+34 966 14 64 70', 'mobile' => '+34 633 75 48 09' ),
 		),
 	);

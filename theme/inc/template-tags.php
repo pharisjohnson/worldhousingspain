@@ -89,7 +89,7 @@ function whs_language_switcher() {
 		'dropdown'       => 0,
 		'display_names_as' => 'slug',
 	);
-	echo '<ul class="flex items-center gap-3" aria-label="' . esc_attr__( 'Language', 'whs-realhomes-child' ) . '">';
+	echo '<ul class="flex items-center gap-3" aria-label="' . esc_attr( whs_t( 'language_label' ) ) . '">';
 	$items = pll_the_languages( $args );
 	echo '</ul>';
 }

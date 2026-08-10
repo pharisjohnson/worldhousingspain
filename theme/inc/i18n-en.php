@@ -270,4 +270,5 @@ return array(
 	'location_title'          => 'Properties in',
 	'location_empty'          => 'No properties in this area yet',
 	'location_empty_body'     => 'Contact us to hear about upcoming opportunities.',
+	'language_label'          => 'Language',
 );

@@ -282,4 +282,5 @@ return array(
 	'location_title'          => 'Eigedomar i',
 	'location_empty'          => 'Det er enno ingen eigedomar i dette området',
 	'location_empty_body'     => 'Kontakt oss for å høyre om kommande moglegheiter.',
+	'language_label'          => 'Språk',
 );

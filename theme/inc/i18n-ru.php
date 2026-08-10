@@ -282,4 +282,5 @@ return array(
 	'location_title'          => 'Недвижимость в',
 	'location_empty'          => 'В этом районе пока нет недвижимости',
 	'location_empty_body'     => 'Свяжитесь с нами, чтобы узнать о ближайших возможностях.',
+	'language_label'          => 'Язык',
 );

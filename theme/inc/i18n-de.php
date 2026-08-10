@@ -282,4 +282,5 @@ return array(
 	'location_title'          => 'Immobilien in',
 	'location_empty'          => 'Noch keine Immobilien in dieser Region',
 	'location_empty_body'     => 'Kontaktieren Sie uns, um Informationen über zukünftige Möglichkeiten zu erhalten.',
+	'language_label'          => 'Sprache',
 );

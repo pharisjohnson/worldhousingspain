@@ -282,4 +282,5 @@ return array(
 	'location_title'          => 'Propiedades en',
 	'location_empty'          => 'Aún no hay propiedades en esta zona',
 	'location_empty_body'     => 'Contacta con nosotros para conocer las próximas oportunidades.',
+	'language_label'          => 'Idioma',
 );
